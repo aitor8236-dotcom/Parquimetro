@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parquímetro - Sistema de Estacionamento</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🅿️</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="parquimetro-card">
+            <h1>🅿️ Parquímetro</h1>
+            <p class="subtitle">Sistema de Estacionamento</p>
+            
+            <div class="form-group">
+                <label for="valorInput">Valor inserido (R$):</label>
+                <input 
+                    type="number" 
+                    id="valorInput" 
+                    placeholder="Digite o valor" 
+                    step="0.01"
+                    min="0"
+                >
+            </div>
+
+            <button onclick="calcularEstacionamento()">Calcular Tempo</button>
+
+            <div id="resultado" class="resultado"></div>
+
+            <div class="tabela-precos">
+                <h3>Tabela de Preços</h3>
+                <ul>
+                    <li>R$ 1,00 = 30 minutos</li>
+                    <li>R$ 1,75 = 60 minutos (1 hora)</li>
+                    <li>R$ 3,00 = 120 minutos (2 horas - MÁXIMO)</li>
+                </ul>
+                <p class="aviso-maximo">⚠️ Tempo máximo permitido: 120 minutos (2 horas)</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="rodape">
+        <p>&copy; 2026 - Todos os direitos reservados a Aitor Fernandez</p>
+    </footer>
+
+    <script src="scripts.js"></script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.parquimetro-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 40px;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    color: #667eea;
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 2.5em;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 1.1em;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 1em;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1.1em;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+input[type="number"]:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin-bottom: 20px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.resultado {
+    margin-top: 25px;
+    display: none;
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.resultado-sucesso {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(17, 153, 142, 0.3);
+}
+
+.resultado-sucesso h2 {
+    margin-bottom: 20px;
+    font-size: 1.5em;
+}
+
+.info-box {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 20px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+
+.info-box p {
+    margin-bottom: 12px;
+    font-size: 1.05em;
+    line-height: 1.6;
+}
+
+.info-box p:last-child {
+    margin-bottom: 0;
+}
+
+.horario-saida {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px solid rgba(255, 255, 255, 0.3);
+    text-align: center;
+    font-size: 1.1em !important;
+}
+
+.resultado-erro {
+    background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(238, 9, 121, 0.3);
+}
+
+.resultado-erro h2 {
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+
+.resultado-erro p {
+    font-size: 1.05em;
+    line-height: 1.6;
+}
+
+.tabela-precos {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 15px;
+    border-left: 5px solid #667eea;
+}
+
+.tabela-precos h3 {
+    color: #667eea;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+}
+
+.tabela-precos ul {
+    list-style: none;
+}
+
+.tabela-precos li {
+    padding: 8px 0;
+    color: #555;
+    font-size: 0.95em;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.tabela-precos li:last-child {
+    border-bottom: none;
+}
+
+.tabela-precos li::before {
+    content: "⏱️ ";
+    margin-right: 8px;
+}
+
+.aviso-maximo {
+    margin-top: 15px;
+    padding: 10px;
+    background: rgba(255, 193, 7, 0.2);
+    border-left: 3px solid #ffc107;
+    border-radius: 5px;
+    color: #856404;
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+.aviso-limite {
+    margin-top: 10px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+    font-size: 0.95em;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .parquimetro-card {
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 2em;
+    }
+
+    .subtitle {
+        font-size: 1em;
+    }
+
+    button, input[type="number"] {
+        font-size: 1em;
+        padding: 12px;
+    }
+}
+
+/* Efeitos de hover para melhor interatividade */
+.tabela-precos li:hover {
+    background: rgba(102, 126, 234, 0.05);
+    padding-left: 10px;
+    transition: all 0.3s ease;
+}
+
+/* Remove setas do input number (Chrome, Safari, Edge) */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Remove setas do input number (Firefox) */
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+/* Rodapé */
+.rodape {
+    text-align: center;
+    color: white;
+    padding: 20px;
+    width: 100%;
+    font-size: 0.9em;
+    opacity: 0.9;
+    margin-top: auto;
+}
+
+.rodape p {
+    margin: 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
